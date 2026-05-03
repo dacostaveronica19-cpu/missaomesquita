@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Mesquita: A Jornada do(a) Explorador(a)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 40px rgba(30, 64, 175, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .step-content { display: none; }
+        .step-content.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-action {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 800;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .btn-action:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
+        .btn-action:disabled { opacity: 0.3; cursor: not-allowed; }
+        
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .option-btn:hover:not(.disabled) { border-color: #3b82f6; background-color: #f1f7ff; }
+        .option-btn.correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+        .chronology-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex items-center justify-center">
+
+    <div class="max-w-4xl w-full">
+        <!-- Progress Bar -->
+        <div id="progress-container" class="mb-8 hidden">
+            <div class="flex justify-between mb-2 px-2">
+                <span id="progress-text" class="text-xs font-bold text-blue-800">EXP 0%</span>
+                <span class="text-xs font-bold text-gray-400 uppercase">Mapa da Cidade</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden border border-gray-100 shadow-inner">
+                <div id="progress-fill" class="h-full bg-blue-600 transition-all duration-700" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <main id="game-card" class="card p-8 md:p-12 relative overflow-hidden">
+            
+            <!-- ETAPA 0: INTRODUÇÃO -->
+            <div id="step-0" class="step-content active text-center">
+                <div class="mb-6 text-7xl animate-bounce">🛡️</div>
+                <h1 class="text-4xl font-black text-blue-950 mb-4">A Jornada do(a) Explorador(a)</h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    Bem-vindo(a) à Missão Mesquita! Você foi escolhido(a) para percorrer séculos de história, desde as matas dos indígenas até a luta pela nossa liberdade. 
+                </p>
+                <div class="bg-blue-50 p-6 rounded-2xl mb-8 border-2 border-blue-100">
+                    <p class="font-bold text-blue-800">Seu objetivo:</p>
+                    <p class="text-gray-700">Aprender, superar desafios e vencer o **Quiz do Mestre Explorador** no final.</p>
+                </div>
+                <button onclick="nextStep()" class="btn-action px-12">Iniciar Missão</button>
+            </div>
+
+            <!-- ETAPA 1: SÉCULO XVI (GUERRAS E ALIANÇAS) -->
+            <div id="step-1" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">SÉCULO XVI</span>
+                    <h2 class="text-2xl font-black text-blue-900">A Guerra das Confederações</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>Antes de Mesquita ser cidade, ela era o território dos <span class="font-bold">Jacutingas</span>. Eles eram guerreiros temidos e diplomáticos espertos.</p>
+                    <p>Eles não aceitaram as ordens dos portugueses. Para resistir, fizeram uma <span class="text-blue-700 font-bold underline">aliança militar com os Franceses</span>. Juntos, lutaram na Confederação dos Tamoios.</p>
+                    <p>Sua maior rivalidade não era só com europeus, mas com outros indígenas: os <span class="text-red-700 font-bold">Temiminós</span>. Era um jogo político de poder e sobrevivência.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">Para lutar contra os portugueses, os Jacutingas se uniram a qual povo?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(1, false, this)" class="option-btn">Aos Temiminós</button>
+                        <button onclick="solveChallenge(1, true, this)" class="option-btn">Aos Franceses</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 2: SÉCULO XVIII (ADMINISTRAÇÃO COLONIAL) -->
+            <div id="step-2" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">ANOS 1700 - 1800</span>
+                    <h2 class="text-2xl font-black text-blue-900">A Freguesia de Santo Antônio</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>Após as guerras, Portugal organizou o território. Eles criaram a <span class="font-bold text-blue-800">Freguesia de Santo Antônio de Jacutinga</span>.</p>
+                    <p>Era o início da nossa história "no papel". Nessa época, a vida girava em torno da igreja e das grandes fazendas que produziam para o Rio de Janeiro.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">Como era chamada a nossa região quando foi organizada por Portugal?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(2, true, this)" class="option-btn">Freguesia de Santo Antônio</button>
+                        <button onclick="solveChallenge(2, false, this)" class="option-btn">Fazenda da Maxambomba</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 3: SÉCULO XIX (O TRABALHO E A TERRA) -->
+            <div id="step-3" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">SÉCULO XIX</span>
+                    <h2 class="text-2xl font-black text-blue-900">Mutambó e a Herança Africana</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>A riqueza da nossa terra veio do trabalho de pessoas <span class="font-bold text-blue-800">africanas e seus descendentes</span>. Nas terras da <span class="font-bold">Fazenda do Mutambó</span>, eles cultivavam açúcar, café e as laranjas que ficaram famosas.</p>
+                    <p>A cultura africana não foi só trabalho; foi resistência. Nas brechas das fazendas, eles mantiveram sua fé e tradições que hoje vemos na Chatuba e em outros bairros.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">Qual o nome de uma das fazendas mais importantes onde a herança africana se fortaleceu?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(3, false, this)" class="option-btn">Fazenda Paris</button>
+                        <button onclick="solveChallenge(3, true, this)" class="option-btn">Fazenda do Mutambó</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 4: ANO 1884 (A FERROVIA) -->
+            <div id="step-4" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">ANO 1884</span>
+                    <h2 class="text-2xl font-black text-blue-900">O Apito do Progresso</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>O ano é <span class="font-bold">1884</span>. Os trilhos da Estrada de Ferro chegam aqui. O trem mudou a cara da Baixada, trazendo gente e progresso.</p>
+                    <p>A estação recebeu o nome de <span class="font-bold text-blue-800">Mesquita</span> em homenagem a Jerônimo Roberto de Mesquita, o <span class="font-bold">Barão de Mesquita</span>, dono de terras e financiador do caminho de ferro.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">O nome "Mesquita" foi uma homenagem a quem?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(4, true, this)" class="option-btn">Um Barão fazendeiro</button>
+                        <button onclick="solveChallenge(4, false, this)" class="option-btn">Um General da Guerra</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 5: SÉCULO XX (OLARIAS E FÁBRICAS) -->
+            <div id="step-5" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">INÍCIO DO SÉCULO XX</span>
+                    <h2 class="text-2xl font-black text-blue-900">Tijolos e Chaminés</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>Mesquita começou a fabricar o Brasil! Por causa do solo argiloso, surgiram muitas <span class="font-bold">olarias</span> (fábricas de tijolos e telhas).</p>
+                    <p>Fábricas como a <span class="font-bold">Companhia Ludolf</span> exportavam telhas até para o exterior. Depois, vieram metalúrgicas como a <span class="font-bold text-blue-800">Brasferro e Pumar</span>, gerando empregos para milhares de famílias.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">Antes das metalúrgicas, o que Mesquita produzia muito para construção?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(5, true, this)" class="option-btn">Tijolos e Telhas</button>
+                        <button onclick="solveChallenge(5, false, this)" class="option-btn">Carros e Aviões</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 6: ANOS 90 (EMANCIPAÇÃO) -->
+            <div id="step-6" class="step-content">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chronology-tag">ANOS 1990 - 1999</span>
+                    <h2 class="text-2xl font-black text-blue-900">O Grito de Independência</h2>
+                </div>
+                <div class="space-y-4 text-lg">
+                    <p>Por muitas décadas, fomos apenas o 5º distrito de Nova Iguaçu. Mas os moradores queriam cuidar da própria saúde e educação.</p>
+                    <p>O <span class="font-bold">Comitê Pró-Emancipação</span> lutou anos. Em <span class="font-bold text-blue-800">25 de setembro de 1999</span>, o governador assinou a lei. Viramos cidade! A instalação oficial foi em 2001, com nosso primeiro prefeito eleito.</p>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold mb-4 text-blue-800">🔍 Pergunta da Pista:</p>
+                    <p class="mb-4 text-gray-700">Qual grupo de moradores lutou para Mesquita ser independente?</p>
+                    <div class="space-y-2">
+                        <button onclick="solveChallenge(6, true, this)" class="option-btn">Comitê Pró-Emancipação</button>
+                        <button onclick="solveChallenge(6, false, this)" class="option-btn">Grupo dos Fazendeiros</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 7: O PROCESSADOR DE DADOS -->
+            <div id="step-7" class="step-content">
+                <h2 class="text-3xl font-black text-blue-900 mb-4 uppercase">Explorador(a) de Dados</h2>
+                <p class="mb-6 text-lg">Agora, como um programador(a), use esta **matriz de registros** para organizar o que aprendeu. Isso vai destravar o Quiz Final.</p>
+                
+                <div class="bg-blue-50 p-6 rounded-2xl mb-8 border-2 border-blue-100">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <label class="block text-xs font-black text-blue-800 mb-1 uppercase">Filtrar Origem Étnica:</label>
+                            <select id="sel-matriz" onchange="filterRecords()" class="w-full p-3 rounded-xl border-2 border-blue-200 outline-none focus:border-blue-500">
+                                <option value="todos">Ver Toda a Diversidade</option>
+                                <option value="Indígena">Indígena (Guerreiros Tamoios)</option>
+                                <option value="Africana">Africana (Herança e Trabalho)</option>
+                                <option value="Estrangeira">Estrangeira (Imigrantes/Fábricas)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="records-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 h-64 overflow-y-auto mb-8 pr-2">
+                    <!-- Registros populados via JS -->
+                </div>
+                <div class="text-center">
+                    <button id="btn-goto-quiz" onclick="nextStep()" class="btn-action bg-yellow-500">Iniciar Grande Quiz Final (8 Perguntas)</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 8: O GRANDE QUIZ FINAL (8 PERGUNTAS) -->
+            <div id="step-8" class="step-content">
+                <div id="quiz-ui">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="quiz-title" class="text-xl font-black text-blue-900">Pergunta 1 de 8</h2>
+                        <span id="quiz-score" class="text-sm font-bold bg-green-100 text-green-700 px-3 py-1 rounded-full">Sucesso: 0%</span>
+                    </div>
+                    <p id="quiz-question" class="text-xl mb-8 font-semibold p-6 bg-white border-l-8 border-blue-600 shadow-sm rounded-r-xl"></p>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                        <!-- Opções populadas via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TELA DE VITÓRIA FINAL -->
+            <div id="step-win" class="step-content text-center">
+                <div class="text-8xl mb-6">🥇</div>
+                <h2 class="text-4xl font-black text-blue-900 mb-4">MISSÃO CUMPRIDA!</h2>
+                <p class="text-xl text-gray-600 mb-8">Você provou ser um(a) verdadeiro(a) Explorador(a) de Mesquita. Agora você carrega a história da nossa cidade no coração.</p>
+                <div class="bg-blue-900 text-white p-10 rounded-3xl mb-8 shadow-2xl">
+                    <p class="text-sm uppercase tracking-widest font-bold mb-2">Certificado de Mestre</p>
+                    <p class="text-5xl font-black">100% CONCLUÍDO</p>
+                </div>
+                <button onclick="location.reload()" class="btn-action bg-blue-950">Recomeçar Aventura</button>
+            </div>
+
+            <!-- NAVEGAÇÃO BASE -->
+            <div id="nav-footer" class="mt-12 flex justify-between items-center border-t pt-8 hidden">
+                <button id="btn-back" onclick="prevStep()" class="text-gray-400 font-black hover:text-blue-800 uppercase tracking-tighter">« Estação Anterior</button>
+                <div id="feedback-txt" class="text-sm font-bold text-orange-600 animate-pulse"></div>
+                <button id="btn-next" onclick="nextStep()" class="btn-action locked" disabled>Próxima Estação »</button>
+            </div>
+        </main>
+
+        <footer class="text-center mt-8 text-gray-500 text-sm italic">
+            <p>Educação e Tecnologia - Prefeitura de Mesquita</p>
+            <p class="mt-2 font-semibold">Desenvolvido por Verônica Silveira - dacostaveronica19@gmail.com</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- MATRIZ DE DADOS (REGISTROS CULTURAIS) ---
+        const matrixMesquita = [
+            { n: "Cunhambebe", m: "Indígena", d: "Poderoso chefe Tamoio que viveu na época das alianças com franceses." },
+            { n: "Rio Sarapuí", m: "Indígena", d: "Rio fundamental para os Jacutingas e mais tarde para as fazendas." },
+            { n: "Olaria Ludolf", m: "Estrangeira", d: "Grande indústria do século XX que exportava telhas francesas." },
+            { n: "Fazenda Dona Eugênia", m: "Estrangeira", d: "Terras coloniais que deram origem a grandes áreas da cidade." },
+            { n: "Bairro Chatuba", m: "Africana", d: "Local de forte resistência cultural e religiosa da população negra." },
+            { n: "Barão de Mesquita", m: "Estrangeira", d: "Simboliza a chegada da elite ferroviária no século XIX." },
+            { n: "Estação Edson Passos", m: "Estrangeira", d: "Inaugurada depois da estação central, ajudando no transporte moderno." },
+            { n: "Matriz de Santo Antônio", m: "Estrangeira", d: "Sede da Freguesia que guardava registros de nascimentos e mortes." }
+        ];
+
+        // --- MATRIZ DE PERGUNTAS DO QUIZ (8 PERGUNTAS) ---
+        const matrixQuiz = [
+            { q: "Qual povo indígena era o dono das terras de Mesquita?", a: ["Tupis", "Jacutingas (Tamoios)", "Temiminós"], c: 1 },
+            { q: "Os Jacutingas se aliaram a quem contra os portugueses?", a: ["Franceses", "Espanhóis", "Holandeses"], c: 0 },
+            { q: "O nome de Mesquita homenageia quem?", a: ["Um Santo", "Um Barão", "Um General"], c: 1 },
+            { q: "Qual destas fazendas foi importante para o trabalho africano?", a: ["Fazenda Mutambó", "Fazenda Real", "Fazenda do Sol"], c: 0 },
+            { q: "Em que ano a estrada de ferro chegou a Mesquita?", a: ["1500", "1884", "1999"], c: 1 },
+            { q: "Qual produto era muito fabricado nas olarias de Mesquita?", a: ["Carros", "Telhas e Tijolos", "Roupas"], c: 1 },
+            { q: "Em que ano a lei de emancipação foi assinada pelo governador?", a: ["1990", "1999", "2001"], c: 1 },
+            { q: "Qual grupo liderou a luta política pela autonomia da cidade?", a: ["Comitê Pró-Emancipação", "Conselho das Fábricas", "Liga dos Fazendeiros"], c: 0 }
+        ];
+
+        let currentStep = 0;
+        let quizIdx = 0;
+        let stepSolved = false;
+
+        function nextStep() {
+            if (currentStep === 0) {
+                document.getElementById('progress-container').classList.remove('hidden');
+                document.getElementById('nav-footer').classList.remove('hidden');
+            }
+
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep++;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            
+            updateState();
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateState();
+            }
+        }
+
+        function updateState() {
+            const btnNext = document.getElementById('btn-next');
+            const btnBack = document.getElementById('btn-back');
+            const feedback = document.getElementById('feedback-txt');
+            const fill = document.getElementById('progress-fill');
+            const pText = document.getElementById('progress-text');
+
+            // Resetar trava por passo
+            stepSolved = false;
+            feedback.innerText = (currentStep < 7) ? "🔍 Resolva a Pista para Avançar" : "";
+            btnNext.disabled = (currentStep < 7);
+            
+            // UI Update
+            pText.innerText = `EXP ${Math.floor((currentStep / 9) * 100)}%`;
+            fill.style.width = `${(currentStep / 9) * 100}%`;
+            btnBack.style.display = (currentStep <= 1 || currentStep >= 8) ? 'none' : 'block';
+
+            if (currentStep === 7) {
+                btnNext.classList.add('hidden');
+                filterRecords();
+            } else if (currentStep === 8) {
+                document.getElementById('nav-footer').classList.add('hidden');
+                loadQuiz();
+            } else {
+                btnNext.classList.remove('hidden');
+            }
+        }
+
+        function solveChallenge(step, isCorrect, btn) {
+            const feedback = document.getElementById('feedback-txt');
+            const btnNext = document.getElementById('btn-next');
+            
+            const options = btn.parentElement.querySelectorAll('button');
+            options.forEach(b => { b.className = 'option-btn disabled'; b.disabled = true; });
+
+            if (isCorrect) {
+                btn.className = 'option-btn correct';
+                feedback.innerText = "⭐ ÓTIMO TRABALHO!";
+                feedback.className = "text-sm font-bold text-green-600";
+                btnNext.disabled = false;
+                stepSolved = true;
+            } else {
+                btn.className = 'option-btn wrong';
+                feedback.innerText = "❌ Tente novamente voltando o passo!";
+                feedback.className = "text-sm font-bold text-red-500";
+            }
+        }
+
+        function filterRecords() {
+            const val = document.getElementById('sel-matriz').value;
+            const grid = document.getElementById('records-grid');
+            grid.innerHTML = '';
+
+            const filtered = val === 'todos' ? matrixMesquita : matrixMesquita.filter(r => r.m === val);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "p-5 bg-white border-2 border-blue-100 rounded-2xl shadow-sm";
+                card.innerHTML = `
+                    <h4 class="font-black text-blue-900">${item.n}</h4>
+                    <span class="text-[9px] font-bold bg-blue-100 px-2 py-1 rounded uppercase">${item.m}</span>
+                    <p class="text-sm mt-2 text-gray-600 leading-tight">${item.d}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function loadQuiz() {
+            const question = matrixQuiz[quizIdx];
+            document.getElementById('quiz-title').innerText = `Pergunta ${quizIdx + 1} de 8`;
+            document.getElementById('quiz-question').innerText = question.q;
+            document.getElementById('quiz-score').innerText = `Progresso: ${Math.floor((quizIdx/8)*100)}%`;
+            
+            const area = document.getElementById('quiz-options');
+            area.innerHTML = '';
+
+            question.a.forEach((txt, i) => {
+                const b = document.createElement('button');
+                b.className = 'option-btn';
+                b.innerText = txt;
+                b.onclick = () => {
+                    if (i === question.c) {
+                        b.className = 'option-btn correct';
+                        setTimeout(() => {
+                            quizIdx++;
+                            if (quizIdx < 8) loadQuiz();
+                            else {
+                                document.getElementById('step-8').classList.remove('active');
+                                document.getElementById('step-win').classList.add('active');
+                                document.getElementById('progress-fill').style.width = '100%';
+                                document.getElementById('progress-text').innerText = "EXP 100% - Lenda Viva!";
+                            }
+                        }, 800);
+                    } else {
+                        b.className = 'option-btn wrong';
+                        setTimeout(() => b.className = 'option-btn', 1000);
+                    }
+                };
+                area.appendChild(b);
+            });
+        }
+    </script>
+</body>
+</html>
